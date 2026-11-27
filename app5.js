@@ -101,35 +101,61 @@ app.post("/keiyo2", (req, res) => {
   res.redirect("/keiyo2");
 });
 
+// 駅の詳細を表示する
 app.get("/keiyo2/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = station2[number];
+  const number = Number(req.params.number);
 
-  if (!detail) {
+  if (!Number.isInteger(number) || number < 0 || number >= station2.length) {
     return res.status(404).send("指定した駅はありません。");
   }
 
-  res.render("keiyo2_detail", { data: detail });
+  res.render("keiyo2_detail", { number: number, data: station2[number] });
 });
 
-app.get("/keiyo2_add", (req, res) => {
-  let id = Number(req.query.id);
-  let code = req.query.code;
-  let name = req.query.name;
-  let change = req.query.change;
-  let passengers = Number(req.query.passengers);
-  let distance = Number(req.query.distance);
+// 現在の値が入った編集画面を表示する
+app.get("/keiyo2/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
 
-  let newdata = {
-    id: id,
-    code: code,
-    name: name,
-    change: change,
-    passengers: passengers,
-    distance: distance
-  };
+  if (!Number.isInteger(number) || number < 0 || number >= station2.length) {
+    return res.status(404).send("指定した駅はありません。");
+  }
 
-  station2.push(newdata);
+  res.render("keiyo2_edit", { number: number, data: station2[number] });
+});
+
+// 編集画面から送られた値で、選択した駅を更新する
+app.post("/keiyo2/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (!Number.isInteger(number) || number < 0 || number >= station2.length) {
+    return res.status(404).send("指定した駅はありません。");
+  }
+
+  const { code, name, change, passengers, distance } = req.body;
+
+  if (typeof code !== "string" || code.trim() === "" ||
+      typeof name !== "string" || name.trim() === "" ||
+      typeof change !== "string" ||
+      typeof passengers !== "string" || passengers.trim() === "" ||
+      typeof distance !== "string" || distance.trim() === "") {
+    return res.status(400).send("駅コード・駅名・乗降客数・距離を入力してください。");
+  }
+
+  const people = Number(passengers);
+  const km = Number(distance);
+
+  if (!Number.isInteger(people) || people < 0 ||
+      !Number.isFinite(km) || km < 0) {
+    return res.status(400).send("乗降客数は0以上の整数、距離は0以上の数値で入力してください。");
+  }
+
+  const station = station2[number];
+  station.code = code.trim();
+  station.name = name.trim();
+  station.change = change.trim();
+  station.passengers = people;
+  station.distance = km;
+
   res.redirect("/keiyo2");
 });
 
