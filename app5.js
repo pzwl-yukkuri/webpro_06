@@ -4,6 +4,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
@@ -75,6 +76,29 @@ let station2 = [
 
 app.get("/keiyo2", (req, res) => {
   res.render("keiyo2", { data: station2 });
+});
+
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect("/public/keiyo2_new.html");
+});
+
+app.post("/keiyo2", (req, res) => {
+  const code = req.body.code.trim();
+  const name = req.body.name.trim();
+  const change = req.body.change.trim();
+  const passengers = Number(req.body.passengers);
+  const distance = Number(req.body.distance);
+
+  // 現在使われている最大の番号の次を、新しい駅の番号にする。
+  let id = 1;
+  for (const station of station2) {
+    if (station.id >= id) {
+      id = Number(station.id) + 1;
+    }
+  }
+
+  station2.push({ id, code, name, change, passengers, distance });
+  res.redirect("/keiyo2");
 });
 
 app.get("/keiyo2/:number", (req, res) => {
