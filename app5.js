@@ -314,4 +314,32 @@ app.get("/janken2", (req, res) => {
   res.render("janken2", display);
 });
 
+// 削除する駅の確認画面を表示する
+app.get("/keiyo2/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (!Number.isInteger(number) || number < 0 || number >= station2.length) {
+    return res.status(404).send("指定した駅はありません。");
+  }
+
+  res.render("keiyo2_delete", { number: number, data: station2[number] });
+});
+
+// 確認画面で「削除する」が押されたら、その駅を1件削除する
+app.post("/keiyo2/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (!Number.isInteger(number) || number < 0 || number >= station2.length) {
+    return res.status(404).send("指定した駅はありません。");
+  }
+
+  // 配列の位置が変わっていたら、別の駅を削除しないように止める
+  if (String(station2[number].id) !== req.body.id) {
+    return res.status(409).send("駅一覧が変更されています。一覧から駅を選び直してください。");
+  }
+
+  station2.splice(number, 1);
+  res.redirect("/keiyo2");
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

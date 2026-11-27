@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の削除確認</title>
+</head>
+<body>
+  <h2>駅の削除確認</h2>
+  <p>次の駅を削除しますか？</p>
+
+  <table>
+    <tr><th>番号</th><td><%= data.id %></td></tr>
+    <tr><th>駅コード</th><td><%= data.code %></td></tr>
+    <tr><th>駅名</th><td><%= data.name %></td></tr>
+  </table>
+
+  <form action="/keiyo2/delete/<%= number %>" method="post">
+    <input type="hidden" name="id" value="<%= data.id %>">
+    <p><button type="submit">削除する</button></p>
+  </form>
+
+  <p><a href="/keiyo2/<%= number %>">取り消す</a></p>
+</body>
+</html>
