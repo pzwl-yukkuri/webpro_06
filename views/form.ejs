@@ -1,0 +1,65 @@
+<%
+  const title = catalog.itemLabel + (editing ? "を編集" : "を追加");
+  const back = editing ? catalog.base + "/" + values.id : catalog.base;
+  const action = editing ? back + "/edit" : catalog.base;
+  const inputModes = { decimal: "decimal", integer: "numeric" };
+%>
+<%- include("header", { title }) %>
+<h1><%= title %></h1>
+<% if (errors.length) { %>
+  <ul class="error" role="alert">
+    <% for (const message of errors) { %>
+      <li><%= message %></li>
+    <% } %>
+  </ul>
+<% } %>
+
+<form class="record-form" method="post" action="<%= action %>">
+  <% if (editing) { %>
+    <p>番号 <strong><%= values.id %></strong></p>
+  <% } else { %>
+    <label>番号（必須）
+      <input type="text" inputmode="numeric" name="id" value="<%= values.id %>" required>
+    </label>
+  <% } %>
+
+  <% for (const field of catalog.fields) { %>
+    <% const value = values[field.key]; %>
+    <% if (field.type === "checkbox") { %>
+      <label>
+        <input type="checkbox" name="<%= field.key %>" value="true" <%= value ? "checked" : "" %>>
+        <%= field.label %>
+      </label>
+    <% } else { %>
+      <label><%= field.label %><%= field.required ? "（必須）" : "" %>
+        <% if (field.options) { %>
+          <select name="<%= field.key %>" required>
+            <% if (!field.options.some(([option]) => option === String(value))) { %>
+              <option value="<%= value %>" selected><%= value || "選択してください" %></option>
+            <% } %>
+            <% for (const [option, label] of field.options) { %>
+              <option value="<%= option %>" <%= option === String(value) ? "selected" : "" %>><%= label %></option>
+            <% } %>
+          </select>
+        <% } else if (field.type === "textarea") { %>
+          <textarea name="<%= field.key %>" rows="4"><%= value %></textarea>
+        <% } else { %>
+          <%
+            const inputMode = inputModes[field.type] || "text";
+            const required = field.required || inputMode !== "text";
+          %>
+          <input type="text" name="<%= field.key %>" value="<%= value %>"
+                 inputmode="<%= inputMode %>" <%= required ? "required" : "" %>>
+        <% } %>
+      </label>
+    <% } %>
+  <% } %>
+
+  <p>
+    <button type="submit"><%= editing ? "保存する" : "登録する" %></button>
+    <a href="<%= back %>">取り消す</a>
+  </p>
+</form>
+  </main>
+</body>
+</html>

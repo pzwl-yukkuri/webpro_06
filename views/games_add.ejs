@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ゲームを追加する</title>
+</head>
+<body>
+  <h1>ゲームを追加する</h1>
+
+  <% if (error) { %>
+    <p><%= error %></p>
+  <% } %>
+
+  <form action="/games" method="post">
+    <p><label>番号：
+      <input type="number" name="id" min="1" step="1" value="<%= form.id %>" required>
+    </label></p>
+    <p><label>ゲーム名：
+      <input type="text" name="name" value="<%= form.name %>" required>
+    </label></p>
+    <p><label>ジャンル：
+      <input type="text" name="genre" value="<%= form.genre %>" required>
+    </label></p>
+    <button type="submit">登録する</button>
+  </form>
+
+  <p><a href="/games">ゲーム一覧に戻る</a></p>
+</body>
+</html>

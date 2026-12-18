@@ -1,0 +1,13 @@
+<%- include("header", { title: "削除の確認" }) %>
+<h1>削除の確認</h1>
+<p>番号 <strong><%= item.id %></strong> の「<strong><%= item[catalog.titleKey] %></strong>」を削除しますか？</p>
+<% if (typeof error !== "undefined") { %>
+  <p class="error" role="alert"><%= error %></p>
+<% } %>
+<form method="post" action="<%= catalog.base %>/<%= item.id %>/delete">
+  <button type="submit" name="confirm" value="yes">削除する</button>
+  <a href="<%= catalog.base %>/<%= item.id %>">取り消す</a>
+</form>
+  </main>
+</body>
+</html>

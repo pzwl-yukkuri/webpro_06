@@ -1,0 +1,9 @@
+<% if (errors.length) { %>
+  <div class="error" role="alert">
+    <ul>
+      <% for (const message of errors) { %>
+        <li><%= message %></li>
+      <% } %>
+    </ul>
+  </div>
+<% } %>

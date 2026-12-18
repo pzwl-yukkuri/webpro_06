@@ -184,33 +184,40 @@ app.get("/games", (req, res) => {
   res.render("games", { data: games });
 });
 
-app.get("/games_add", (req, res) => {
-  let id = Number(req.query.id);
-  let name = req.query.name;
-  let genre = req.query.genre;
+app.get("/games/create", (req, res) => {
+  res.render("games_add", {
+    form: { id: "", name: "", genre: "" },
+    error: ""
+  });
+});
 
-  // 必須項目を確認する。
-  if (!Number.isInteger(id) || id < 1 ||
-      typeof name != "string" || typeof genre != "string") {
-    return res.status(400).send("入力内容を確認してください。ブラウザーの戻るボタンで戻れます。");
-  }
-  name = name.trim();
-  genre = genre.trim();
-  if (name == "" || genre == "") {
-    return res.status(400).send("ゲーム名とジャンルを入力してください。ブラウザーの戻るボタンで戻れます。");
+app.post("/games", (req, res) => {
+  const form = {
+    id: typeof req.body.id === "string" ? req.body.id : "",
+    name: typeof req.body.name === "string" ? req.body.name : "",
+    genre: typeof req.body.genre === "string" ? req.body.genre : ""
+  };
+
+  const id = Number(form.id);
+  const name = form.name.trim();
+  const genre = form.genre.trim();
+
+  if (!Number.isSafeInteger(id) || id < 1 || name === "" || genre === "") {
+    return res.status(400).render("games_add", {
+      form,
+      error: "番号は1以上の整数にし、ゲーム名とジャンルを入力してください。"
+    });
   }
 
-  // 同じ番号のデータを重ねて登録しない。
-  for (let row of games) {
-    if (row.id == id) {
-      return res.status(400).send("その番号は登録済みです。別の番号を入力してください。ブラウザーの戻るボタンで戻れます。");
-    }
+  if (games.some(game => game.id === id)) {
+    return res.status(409).render("games_add", {
+      form,
+      error: "その番号は登録済みです。"
+    });
   }
 
-  let newdata = { id: id, name: name, genre: genre };
-  games.push(newdata);
-  // 登録後は一覧に移動する。一覧を再読み込みしても追加処理を繰り返さない。
-  res.redirect("/games");
+  games.push({ id, name, genre });
+  res.redirect(303, "/games");
 });
 
 app.get("/hello1", (req, res) => {
