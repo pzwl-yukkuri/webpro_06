@@ -1,0 +1,21 @@
+<%- include("header", { title: item[catalog.titleKey] }) %>
+<h1><%= item[catalog.titleKey] %></h1>
+<table aria-label="詳細">
+  <tbody>
+    <tr><th scope="row">番号</th><td><%= item.id %></td></tr>
+    <% for (const field of catalog.fields) { %>
+      <tr>
+        <th scope="row"><%= field.label %></th>
+        <td class="<%= field.key === "memo" ? "memo" : "" %>"><%= formatValue(field.key, item[field.key]) %></td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+<p>
+  <a href="<%= catalog.base %>/<%= item.id %>/edit">編集</a> /
+  <a href="<%= catalog.base %>/<%= item.id %>/delete">削除</a> /
+  <a href="<%= catalog.base %>">一覧に戻る</a>
+</p>
+  </main>
+</body>
+</html>

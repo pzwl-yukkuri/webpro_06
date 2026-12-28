@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/assets/library.css">
+</head>
+<body>
+  <nav aria-label="ライブラリ">
+    <% for (const link of catalogs) { %>
+      <% const current = catalog && catalog.base === link.base; %>
+      <a href="<%= link.base %>" aria-current="<%= current ? 'true' : 'false' %>"><%= link.title %></a>
+    <% } %>
+  </nav>
+  <main>

@@ -1,0 +1,91 @@
+<%- include("header", { title: catalog.title }) %>
+<h1><%= catalog.title %></h1>
+<p><a href="<%= catalog.base %>/create"><%= catalog.itemLabel %>を追加</a></p>
+
+<section>
+  <h2>全件の集計</h2>
+  <ul>
+    <% for (const [label, value] of summary.counts) { %>
+      <li><%= label %>：<%= value %></li>
+    <% } %>
+    <% for (const [status, count] of summary.byStatus) { %>
+      <li><%= status %>：<%= count %>件</li>
+    <% } %>
+  </ul>
+</section>
+
+<section>
+  <h2>検索・絞り込み</h2>
+  <form method="get" action="<%= catalog.base %>">
+    <div class="filter-fields">
+      <label>キーワード
+        <input type="search" name="q" value="<%= list.q %>" placeholder="<%= catalog.searchLabel %>">
+      </label>
+      <% for (const filter of list.filters) { %>
+        <label><%= filter.label %>
+          <select name="<%= filter.key %>">
+            <option value="">すべて</option>
+            <% for (const value of filter.options) { %>
+              <option value="<%= value %>" <%= filter.selected === value ? "selected" : "" %>><%= value %></option>
+            <% } %>
+          </select>
+        </label>
+      <% } %>
+      <label>並べ替え
+        <select name="sort">
+          <% for (const [key, label] of catalog.sorts) { %>
+            <option value="<%= key %>" <%= list.sort === key ? "selected" : "" %>><%= label %></option>
+          <% } %>
+        </select>
+      </label>
+    </div>
+    <label>
+      <input type="checkbox" name="favorite" value="true" <%= list.favorite === "true" ? "checked" : "" %>>
+      お気に入りのみ
+    </label>
+    <p><button type="submit">検索</button> <a href="<%= catalog.base %>">条件を解除する</a></p>
+  </form>
+  <% if (list.errors.length) { %>
+    <p class="error" role="alert"><%= list.errors.join(" ") %></p>
+  <% } %>
+</section>
+
+<section>
+  <h2>一覧</h2>
+  <p>表示件数 <%= list.rows.length %>件</p>
+  <% if (list.rows.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">番号</th>
+            <% for (const column of columns) { %>
+              <th scope="col"><%= column.label %></th>
+            <% } %>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const item of list.rows) { %>
+            <tr>
+              <td><%= item.id %></td>
+              <% for (const column of columns) { %>
+                <td>
+                  <% if (column.key === catalog.titleKey) { %>
+                    <a href="<%= catalog.base %>/<%= item.id %>"><%= item[column.key] %></a>
+                  <% } else { %>
+                    <%= formatValue(column.key, item[column.key]) %>
+                  <% } %>
+                </td>
+              <% } %>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } else if (!list.errors.length) { %>
+    <p>条件に一致する<%= catalog.itemLabel %>はありません。</p>
+  <% } %>
+</section>
+  </main>
+</body>
+</html>

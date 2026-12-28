@@ -1,0 +1,78 @@
+/* 共通の余白と文字 */
+body {
+  max-width: 64rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #222;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #bbb;
+}
+
+nav [aria-current="true"] {
+  font-weight: bold;
+}
+
+/* 一覧と詳細の表 */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #bbb;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+th {
+  background-color: #f3f3f3;
+}
+
+.memo {
+  white-space: pre-wrap;
+}
+
+/* 検索・登録・編集のフォーム */
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.filter-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.record-form input:not([type="checkbox"]),
+.record-form select,
+.record-form textarea {
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 26rem);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+.error {
+  color: #9b1c1c;
+}
